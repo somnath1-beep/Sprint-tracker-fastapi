@@ -1,0 +1,19 @@
+[Unit]
+Description=Gunicorn instance to serve sprint-tracker FastAPI app
+After=network.target
+
+[Service]
+# Change 'ubuntu' to your server's Linux username if different
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/sprint-tracker-api
+Environment="PATH=/home/ubuntu/sprint-tracker-api/venv/bin"
+EnvironmentFile=/home/ubuntu/sprint-tracker-api/.env
+
+ExecStart=/home/ubuntu/sprint-tracker-api/venv/bin/gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app --bind 127.0.0.1:8000
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
