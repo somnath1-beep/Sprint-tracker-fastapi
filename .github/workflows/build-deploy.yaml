@@ -11,7 +11,7 @@ on:
 jobs:
   build:
     environment:
-        name: testing
+        name: testing-sprint-tracker
     env:
       DATABASE_HOSTNAME: ${{secrets.DATABASE_HOSTNAME}}
       DATABASE_USERNAME: ${{secrets.DATABASE_USERNAME}}
